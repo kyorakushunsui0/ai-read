@@ -1,0 +1,45 @@
+# Underwater IRS Mamba — default configuration (smooth underwater channel)
+seed: 42
+
+# System parameters
+N: 16                    # number of IRS reflecting elements
+L: 16                    # input sequence length (history length)
+T: 8000                  # total time slots
+prediction_horizon: 10   # predict c_{t+K} (K steps ahead)
+
+# Channel model: "gauss_markov" or "trajectory_multipath"
+channel_model: trajectory_multipath
+
+# Gauss-Markov parameters (used when channel_model == "gauss_markov")
+rho: 0.9                 # temporal correlation coefficient
+
+# Trajectory multipath parameters (used when channel_model == "trajectory_multipath")
+rho_small_scale: 0.95    # small-scale fading temporal correlation
+num_paths: 3             # number of multipath components
+fc: 5000                 # carrier frequency (Hz)
+c_water: 1500            # speed of sound in water (m/s)
+Ts: 0.02                 # sampling interval (s)
+auv_speed: 0.5           # AUV speed (m/s)
+
+# Dataset split
+train_ratio: 0.7
+val_ratio: 0.15
+test_ratio: 0.15
+
+# Training
+batch_size: 64
+epochs: 30
+lr: 0.001
+
+# Phase-aware loss (set use_phase_loss: true to enable)
+use_phase_loss: true
+phase_loss_weight: 0.1
+
+# Model hyper-parameters
+hidden_dim: 64
+num_layers: 2
+d_model: 64
+nhead: 4
+
+# System
+device: "cuda"

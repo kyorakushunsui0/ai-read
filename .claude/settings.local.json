@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(conda create *)",
+      "Bash(conda run *)",
+      "Bash(python -c ' *)",
+      "Bash(nvidia-smi)",
+      "Bash(python -c \"import torch; x = torch.randn\\(500, 10, 64, device='cpu'\\); import time; t0 = time.perf_counter\\(\\); [x @ torch.randn\\(64, 64, device='cpu'\\) for _ in range\\(100\\)]; print\\(f'CPU: {time.perf_counter\\(\\)-t0:.3f}s'\\); x = x.cuda\\(\\); t0 = time.perf_counter\\(\\); [x @ torch.randn\\(64, 64, device='cuda'\\) for _ in range\\(100\\)]; torch.cuda.synchronize\\(\\); print\\(f'GPU: {time.perf_counter\\(\\)-t0:.3f}s'\\)\")",
+      "Bash(python train.py --model lstm --config configs/default.yaml)",
+      "Bash(python train.py --model gru --config configs/default.yaml)",
+      "Bash(python train.py --model transformer --config configs/default.yaml)",
+      "Bash(python train.py --model mamba --config configs/default.yaml)",
+      "Bash(python evaluate.py --config configs/default.yaml)",
+      "Bash(rm -f data/underwater_irs_*.npz)",
+      "Bash(rm -f results/checkpoints/*.pt)",
+      "Bash(rm -f results/logs/*.json)",
+      "Bash(ls results/checkpoints/)",
+      "Bash(ls results/logs/)",
+      "Bash(python sanity_check.py --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python experiments/exp_nmse_vs_rho.py --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python experiments/exp_nmse_vs_horizon.py --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python experiments/exp_nmse_vs_sequence_length.py --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python experiments/exp_rate_vs_horizon.py --config configs/default.yaml)",
+      "Bash(python -c \"import json; d=json.load\\(open\\('results/logs/evaluation_results.json'\\)\\); [print\\(f'{k}: NMSE_dB={v.get\\(\\\\\"nmse_db\\\\\",\\\\\"N/A\\\\\"\\)}, PhaseErr={v.get\\(\\\\\"phase_error_deg\\\\\",\\\\\"N/A\\\\\"\\)}, Rate0dB={v[\\\\\"rate\\\\\"][2] if v.get\\(\\\\\"rate\\\\\"\\) else \\\\\"N/A\\\\\"}'\\) for k,v in d.items\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('results/logs/nmse_vs_rho.json'\\)\\); [print\\(f'rho={k}: {dict\\(v\\)}'\\) for k,v in d.items\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('results/logs/nmse_vs_horizon.json'\\)\\); [print\\(f'K={k}: {dict\\(v\\)}'\\) for k,v in d.items\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('results/logs/nmse_vs_sequence_length.json'\\)\\); [print\\(f'L={k}: {dict\\(v\\)}'\\) for k,v in d.items\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('results/logs/rate_vs_horizon.json'\\)\\); [print\\(f'K={k}: {dict\\(v\\)}'\\) for k,v in d.items\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(rm -f data/*.npz results/checkpoints/*.pt results/logs/*.json results/figures/*.png)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python sanity_check.py --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python train.py --model lstm --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python train.py --model gru --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python train.py --model transformer --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python train.py --model mamba --config configs/default.yaml)",
+      "Bash(KMP_DUPLICATE_LIB_OK=TRUE python evaluate.py --config configs/default.yaml)"
+    ]
+  }
+}
